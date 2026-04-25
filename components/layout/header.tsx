@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import React from 'react'
-import ThemeToggle from './themeToggle'
 
 const navItems = [
   { id: 1, name: 'Services', href: '#' },
@@ -42,21 +41,18 @@ export function Header() {
   return (
     <nav className="max-w-4xl w-full mx-auto text-foreground flex justify-between items-center">
       <div>
-        <Logo className='h-10 w-10'/>
+        <Logo className='h-10 w-10' />
       </div>
 
-      <div className="flex items-center gap-3">
-        <ul className="flex space-x-4">
-          {navItems.map((item) => (
-            <li key={item.id}>
-              <Link href={item.href} className="text-lg relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary after:rounded-full after:scale-x-0 after:origin-center after:transition-transform after:duration-300 hover:after:scale-x-100 hover:text-primary">
-                {item.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <ThemeToggle />
-      </div>
+      <ul className="flex space-x-4">
+        {navItems.map((item) => (
+          <li key={item.id}>
+            <Link href={item.href} className="text-lg relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-primary after:rounded-full after:scale-x-0 after:origin-center after:transition-transform after:duration-300 hover:after:scale-x-100 hover:text-primary">
+              {item.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </nav>
   )
 }
