@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+::selection {
+  background: #89F336; /* Background color */
+  color: #000;         /* Text color */
+}
+/* Firefox requires a prefix for older versions */
+::-moz-selection {
+  background: #89F336;
+  color: #000;
+}
+
 :root {
   --background: 255 255 255;
   --foreground: 20 20 20;
