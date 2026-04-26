@@ -35,19 +35,20 @@ export function HeroSection() {
                 <>
                     <div className="w-full">
                         <div className="wavyFrame max-sm:mb-10 mx-auto">
-                            <svg
-                                className="wavyBorder"
-                                viewBox="0 0 100 100"
-                                aria-hidden="true"
-                            >
-                                <defs>
-                                    <linearGradient id="heroWaveGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stopColor="#89F336" />
-                                        <stop offset="100%" stopColor="#B9E442" />
-                                    </linearGradient>
-                                </defs>
-                                <path d={ringPath} fill="url(#heroWaveGradient)" fillRule="evenodd" />
-                            </svg>
+                            <div className="wavyBorderSpin" aria-hidden="true">
+                                <svg
+                                    className="wavyBorder"
+                                    viewBox="0 0 100 100"
+                                >
+                                    <defs>
+                                        <linearGradient id="heroWaveGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stopColor="#89F336" />
+                                            <stop offset="100%" stopColor="#B9E442" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path d={ringPath} fill="url(#heroWaveGradient)" fillRule="evenodd" />
+                                </svg>
+                            </div>
                             <div className="wavyImage">
                                 <Image
                                     src={authorImage}
@@ -101,15 +102,20 @@ export function HeroSection() {
                     position: relative;
                     width: var(--size);
                     aspect-ratio: 1;
-                    transition: transform 300ms ease;
+                }
+
+                .wavyBorderSpin {
+                    position: absolute;
+                    inset: 0;
+                    animation: heroSpin 20s linear infinite;
                 }
 
                 .wavyBorder {
-                    position: absolute;
-                    inset: 0;
                     width: 100%;
                     height: 100%;
-                    animation: heroSpin 20s linear infinite;
+                    transform-origin: center;
+                    transform-box: fill-box;
+                    transition: transform 300ms ease;
                     filter: drop-shadow(0 0 12px rgba(224, 35, 111, 0.35));
                 }
 
@@ -121,12 +127,12 @@ export function HeroSection() {
                 }
 
                 .wavyFrame:hover {
-                    transform: scale(1.05);
                     cursor: pointer;
                 }
 
                 .wavyFrame:hover .wavyBorder {
-                    animation-duration: 8s;
+                    transform: scale(0.95);
+                    transition: transform 100ms ease;
                 }
 
                 @keyframes heroSpin {
