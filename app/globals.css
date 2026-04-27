@@ -101,3 +101,31 @@ body {
     text-wrap: balance;
   }
 }
+
+/* ── Hero avatar: gradient ring + floating badge animations ── */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes float-a {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-8px) scale(1.04); }
+}
+
+@keyframes float-b {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-6px) scale(1.04); }
+}
+
+@keyframes float-c {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-10px) scale(1.04); }
+}
+
+@theme inline {
+  --animate-spin-slow: spin-slow 8s linear infinite;
+  --animate-float-a:   float-a 3s ease-in-out infinite;
+  --animate-float-b:   float-b 3.6s ease-in-out infinite 0.4s;
+  --animate-float-c:   float-c 4.2s ease-in-out infinite 0.8s;
+}

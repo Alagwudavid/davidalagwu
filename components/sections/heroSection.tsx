@@ -15,15 +15,68 @@ export function HeroSection() {
             <div className="relative z-10 grid sm:gap-4 grid-cols-1 sm:grid-cols-2">
                 <>
                     <div className="w-full">
-                        <div className="relative w-40 h-40 max-sm:mb-10 sm:w-70 sm:h-70 rounded-full mx-auto overflow-hidden border-1 border-primary">
-                            <Image
-                                src={authorImage}
-                                alt="Hero Image"
-                                priority
-                                width={400}
-                                height={600}
-                                className="w-full h-full object-cover"
-                            />
+                        {/* Gradient border + floating badges wrapper */}
+                        <div className="relative w-fit mx-auto max-sm:mb-10">
+
+                            {/* Animated gradient ring */}
+                            <div className="
+                                p-[3px] rounded-full
+                                bg-gradient-to-tr from-primary via-sky-400 to-primary
+                                w-40 h-40 sm:w-70 sm:h-70
+                            ">
+                                <div className="w-full h-full rounded-full bg-background">
+                                    <Image
+                                        src={authorImage}
+                                        alt="Hero Image"
+                                        priority
+                                        width={400}
+                                        height={600}
+                                        className="w-full h-full object-cover rounded-full"
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Floating badge – React (top-right) */}
+                            <div className="
+                                absolute -top-4 -right-6 sm:-top-2
+                                flex items-center gap-1.5
+                                bg-muted
+                                rounded-2xl
+                                px-3 py-1.5 shadow-lg
+                                animate-float-a
+                                text-xs sm:text-sm font-semibold
+                            ">
+                                <span className="text-sky-500 text-lg">⚛</span>
+                                <span>React</span>
+                            </div>
+
+                            {/* Floating badge – Next.js (bottom-right) */}
+                            <div className="
+                                absolute -bottom-4 right-4
+                                flex items-center gap-1.5
+                                bg-muted
+                                rounded-2xl
+                                px-3 py-1.5 shadow-lg
+                                animate-float-b
+                                text-xs sm:text-sm font-semibold
+                            ">
+                                <span>▲</span>
+                                <span>Next.js</span>
+                            </div>
+
+                            {/* Floating badge – Node.js (bottom-left) */}
+                            <div className="
+                                absolute bottom-1/2 -left-4
+                                flex items-center gap-1.5
+                                bg-muted
+                                rounded-2xl
+                                px-3 py-1.5 shadow-lg
+                                animate-float-c
+                                text-xs sm:text-sm font-semibold
+                            ">
+                                <span className="text-[#8CC84B]">⬡</span>
+                                <span>Node.js</span>
+                            </div>
                         </div>
                     </div>
                 </>
