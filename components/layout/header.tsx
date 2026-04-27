@@ -1,7 +1,9 @@
+"use client"
 import Link from 'next/link'
 import React from 'react'
-import ThemeToggle from './themeToggle'
+import dynamic from 'next/dynamic'
 
+const ThemeToggle = dynamic(() => import('./themeToggle'), { ssr: false })
 const navItems = [
   { id: 1, name: 'Services', href: '#' },
   { id: 2, name: 'Portfolio', href: '#' },
